@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body{margin:0}
+    a{color:#C1592B}
+    a:hover{color:#22335B}
+    @keyframes sfPulse{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.35);opacity:1}}
+    @keyframes sfFadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    textarea, input { font-family:'Manrope',sans-serif; }
+  </style>
+</helmet>
+<div style="display:flex;justify-content:center;padding:40px 20px;background:#EFE6D6;min-height:100vh;box-sizing:border-box;font-family:'Manrope',sans-serif">
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+  <div style="width:100%;height:100%;position:relative;background:#F6EFE2;overflow:hidden">
+
+    <sc-if value="{{isOnboarding}}" hint-placeholder-val="{{true}}">
+    <div data-screen-label="Onboarding" style="height:100%;overflow:auto;box-sizing:border-box;padding:60px 22px 28px;display:flex;flex-direction:column;gap:18px">
+      <div>
+        <div style="font-family:'Newsreader',serif;font-size:26px;color:#1E2C4F;line-height:1.15">Build your Safe Space self</div>
+        <div style="font-size:13.5px;color:#7C7364;margin-top:4px">Start with who you are — not what you look like.</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;margin:4px 0 6px">
+        <div style="{{avatarPreviewStyle}}"></div>
+        <div style="font-size:12px;color:#7C7364">Your avatar — customize below</div>
+      </div>
+      <div>
+        <div style="font-size:12.5px;font-weight:700;color:#1E2C4F;letter-spacing:.02em;text-transform:uppercase;margin-bottom:8px">Color</div>
+        <div style="display:flex;gap:10px">
+          <sc-for list="{{colorItems}}" as="c" hint-placeholder-count="5">
+            <button onClick="{{c.select}}" style="{{c.style}}"></button>
+          </sc-for>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:12.5px;font-weight:700;color:#1E2C4F;letter-spacing:.02em;text-transform:uppercase;margin-bottom:8px">Shape</div>
+        <div style="display:flex;gap:10px">
+          <sc-for list="{{shapeItems}}" as="s" hint-placeholder-count="4">
+            <button onClick="{{s.select}}" style="{{s.buttonStyle}}"><span style="{{s.style}}"></span></button>
+          </sc-for>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:12.5px;font-weight:700;color:#1E2C4F;letter-spacing:.02em;text-transform:uppercase;margin-bottom:8px">Pattern</div>
+        <div style="display:flex;gap:10px">
+          <sc-for list="{{patternItems}}" as="p" hint-placeholder-count="4">
+            <button onClick="{{p.select}}" style="{{p.buttonStyle}}"><span style="{{p.style}}"></span></button>
+          </sc-for>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:12.5px;font-weight:700;color:#1E2C4F;letter-spacing:.02em;text-transform:uppercase;margin-bottom:8px">What lights you up?</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <sc-for list="{{interestItems}}" as="it" hint-placeholder-count="10">
+            <button onClick="{{it.toggle}}" style="{{it.style}}">{{it.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="font-size:12.5px;font-weight:700;color:#1E2C4F;letter-spacing:.02em;text-transform:uppercase">What matters to you</div>
+        <textarea value="{{values}}" onChange="{{onValuesChange}}" placeholder="Honesty, curiosity, showing up for people…" rows="2" style="resize:none;border:1px solid rgba(30,44,79,0.18);border-radius:12px;padding:10px 12px;font-size:14px;color:#1E2C4F;background:#FFFCF6;outline:none"></textarea>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="font-size:12.5px;font-weight:700;color:#1E2C4F;letter-spacing:.02em;text-transform:uppercase">What you're looking for</div>
+        <textarea value="{{lookingFor}}" onChange="{{onLookingForChange}}" placeholder="Someone patient, who values real conversation…" rows="2" style="resize:none;border:1px solid rgba(30,44,79,0.18);border-radius:12px;padding:10px 12px;font-size:14px;color:#1E2C4F;background:#FFFCF6;outline:none"></textarea>
+      </div>
+      <button onClick="{{goDiscovery}}" style="margin-top:6px;background:#C1592B;color:#fff;border:none;border-radius:999px;padding:15px;font-size:15px;font-weight:700;cursor:pointer">Enter Safe Space →</button>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{isDiscovery}}">
+    <div data-screen-label="Discovery" style="height:100%;overflow:auto;box-sizing:border-box;padding:60px 22px 28px;display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div>
+          <div style="font-family:'Newsreader',serif;font-size:24px;color:#1E2C4F">Shared Space</div>
+          <div style="font-size:13px;color:#7C7364;margin-top:2px">Say hello with personality first.</div>
+        </div>
+        <button onClick="{{openSettings}}" style="background:none;border:none;color:#C1592B;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap">Preferences ›</button>
+      </div>
+      <sc-for list="{{candidateItems}}" as="cand" hint-placeholder-count="4">
+        <div style="display:flex;gap:14px;align-items:center;background:#FFFCF6;border:1px solid rgba(30,44,79,0.1);border-radius:18px;padding:14px">
+          <div style="{{cand.avatarStyle}}"></div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:15px;font-weight:700;color:#1E2C4F">{{cand.name}} · <span style="color:#C1592B">{{cand.compat}}% aligned</span></div>
+            <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">
+              <sc-for list="{{cand.tags}}" as="tag" hint-placeholder-count="2">
+                <span style="font-size:11.5px;background:rgba(30,44,79,0.07);color:#1E2C4F;padding:4px 9px;border-radius:999px">{{tag}}</span>
+              </sc-for>
+            </div>
+          </div>
+          <button onClick="{{cand.connect}}" style="border:1.5px solid #C1592B;color:#C1592B;background:none;border-radius:999px;padding:9px 14px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap">Say hello</button>
+        </div>
+      </sc-for>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{isMatched}}">
+    <div data-screen-label="Matched" style="height:100%;box-sizing:border-box;padding:60px 26px 28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center">
+      <div style="font-family:'Newsreader',serif;font-size:30px;color:#D8A748">It's a match!</div>
+      <div style="font-size:14px;color:#7C7364">You and {{matchName}} both said hello.</div>
+      <div style="display:flex;align-items:center;gap:14px;margin:10px 0">
+        <div style="{{myAvatarSmallStyle}}"></div>
+        <div style="width:10px;height:10px;border-radius:50%;background:#D8A748;animation:sfPulse 1.4s ease-in-out infinite"></div>
+        <div style="{{theirAvatarSmallStyle}}"></div>
+      </div>
+      <button onClick="{{goConversation}}" style="background:#C1592B;color:#fff;border:none;border-radius:999px;padding:15px 26px;font-size:15px;font-weight:700;cursor:pointer">Start the conversation</button>
+      <button onClick="{{backToDiscovery}}" style="background:none;border:none;color:#7C7364;font-size:13px;cursor:pointer;text-decoration:underline">Back to Shared Space</button>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{isConversation}}">
+    <div data-screen-label="Conversation" style="height:100%;overflow:auto;box-sizing:border-box;display:flex;flex-direction:column">
+      <div style="padding:60px 20px 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(30,44,79,0.08)">
+        <button onClick="{{backToDiscovery}}" style="background:none;border:none;cursor:pointer;font-size:18px;color:#1E2C4F;padding:0">‹</button>
+        <div style="{{theirAvatarTinyStyle}}"></div>
+        <div style="flex:1">
+          <div style="font-size:15px;font-weight:700;color:#1E2C4F">{{matchName}}</div>
+        </div>
+        <button onClick="{{openProgress}}" style="background:#1E2C4F;color:#D8A748;border:none;border-radius:999px;padding:6px 11px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap">{{trustBadgeText}}</button>
+      </div>
+      <div style="flex:1;overflow:auto;padding:16px 20px;display:flex;flex-direction:column;gap:10px">
+        <sc-for list="{{chatItems}}" as="msg" hint-placeholder-count="3">
+          <div style="{{msg.wrapStyle}}"><div style="{{msg.bubbleStyle}}">{{msg.text}}</div></div>
+        </sc-for>
+      </div>
+      <div style="padding:10px 16px;display:flex;gap:8px;overflow-x:auto">
+        <sc-for list="{{starterItems}}" as="st" hint-placeholder-count="4">
+          <button onClick="{{st.use}}" style="flex-shrink:0;background:#FFFCF6;border:1px solid rgba(30,44,79,0.15);color:#1E2C4F;border-radius:999px;padding:8px 13px;font-size:12px;cursor:pointer;white-space:nowrap">{{st.text}}</button>
+        </sc-for>
+      </div>
+      <div style="padding:8px 16px 18px">
+        <button onClick="{{openProgress}}" style="width:100%;background:none;border:1.5px solid #C1592B;color:#C1592B;border-radius:999px;padding:12px;font-size:13.5px;font-weight:700;cursor:pointer">View Trust Progress →</button>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{isStageProgress}}">
+    <div data-screen-label="Stage Progress" style="height:100%;position:relative;overflow:hidden">
+      <div style="height:100%;overflow:auto;box-sizing:border-box;padding:60px 22px 28px">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px">
+          <button onClick="{{backToConversation}}" style="background:none;border:none;cursor:pointer;font-size:18px;color:#1E2C4F;padding:0">‹</button>
+          <div style="font-family:'Newsreader',serif;font-size:22px;color:#1E2C4F">Trust Progress</div>
+        </div>
+        <div style="display:flex;flex-direction:column">
+          <sc-for list="{{stageItems}}" as="stg" hint-placeholder-count="4">
+            <div style="display:flex;gap:14px">
+              <div style="display:flex;flex-direction:column;align-items:center">
+                <div style="{{stg.dotStyle}}">{{stg.dotContent}}</div>
+                <sc-if value="{{stg.showLine}}"><div style="{{stg.lineStyle}}"></div></sc-if>
+              </div>
+              <div style="padding-bottom:26px">
+                <div style="{{stg.labelStyle}}">Stage {{stg.n}}: {{stg.label}}</div>
+                <div style="font-size:12.5px;color:#7C7364;margin-top:2px">{{stg.desc}}</div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <sc-if value="{{showAdvanceButton}}">
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">
+          <button onClick="{{requestAdvance}}" style="background:#C1592B;color:#fff;border:none;border-radius:999px;padding:15px;font-size:14.5px;font-weight:700;cursor:pointer">{{advanceLabel}}</button>
+          <div style="font-size:11.5px;color:#7C7364;text-align:center">Both of you must agree before moving forward.</div>
+        </div>
+        </sc-if>
+      </div>
+
+      <sc-if value="{{safetyModalOpen}}">
+      <div style="position:absolute;inset:0;background:rgba(20,29,51,0.55);display:flex;align-items:flex-end;z-index:30">
+        <div style="width:100%;background:#FFFCF6;border-radius:22px 22px 0 0;padding:22px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;animation:sfFadeUp .25s ease-out">
+          <div style="font-family:'Newsreader',serif;font-size:19px;color:#1E2C4F">Quick safety check-in</div>
+          <div style="font-size:13px;color:#7C7364;line-height:1.5">Moving to {{nextStageLabel}} shares more of who you are. Make sure you're comfortable continuing.</div>
+          <button onClick="{{confirmSafety}}" style="background:#C1592B;color:#fff;border:none;border-radius:999px;padding:13px;font-size:14px;font-weight:700;cursor:pointer">I'm comfortable, continue</button>
+          <button onClick="{{pauseConvo}}" style="background:none;border:1.5px solid rgba(30,44,79,0.25);color:#1E2C4F;border-radius:999px;padding:12px;font-size:13.5px;font-weight:700;cursor:pointer">Pause for now</button>
+          <button onClick="{{reportConcern}}" style="background:none;border:none;color:#C1592B;font-size:13px;cursor:pointer;padding:2px">Report a concern</button>
+        </div>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{consentWaiting}}">
+      <div style="position:absolute;inset:0;background:rgba(20,29,51,0.55);display:flex;align-items:center;justify-content:center;z-index:30">
+        <div style="background:#FFFCF6;border-radius:20px;padding:28px 24px;text-align:center;width:78%;display:flex;flex-direction:column;align-items:center;gap:10px">
+          <div style="display:flex;gap:6px">
+            <div style="width:9px;height:9px;border-radius:50%;background:#D8A748;animation:sfPulse 1s infinite"></div>
+            <div style="width:9px;height:9px;border-radius:50%;background:#D8A748;animation:sfPulse 1s infinite .2s"></div>
+            <div style="width:9px;height:9px;border-radius:50%;background:#D8A748;animation:sfPulse 1s infinite .4s"></div>
+          </div>
+          <div style="font-size:14.5px;font-weight:700;color:#1E2C4F">Waiting for {{matchName}} to agree…</div>
+          <div style="font-size:12px;color:#7C7364">You'll both need to confirm to continue.</div>
+        </div>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{reportOpen}}">
+      <div style="position:absolute;inset:0;background:rgba(20,29,51,0.55);display:flex;align-items:center;justify-content:center;z-index:30">
+        <div style="background:#FFFCF6;border-radius:20px;padding:24px;text-align:center;width:78%;display:flex;flex-direction:column;gap:10px">
+          <div style="font-family:'Newsreader',serif;font-size:18px;color:#1E2C4F">Thanks for flagging this</div>
+          <div style="font-size:13px;color:#7C7364;line-height:1.5">Our safety team will review this conversation within 24 hours. You can keep chatting or step away.</div>
+          <button onClick="{{closeReport}}" style="background:#1E2C4F;color:#fff;border:none;border-radius:999px;padding:12px;font-size:13.5px;font-weight:700;cursor:pointer">Done</button>
+        </div>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{pausedOpen}}">
+      <div style="position:absolute;inset:0;background:rgba(20,29,51,0.55);display:flex;align-items:center;justify-content:center;z-index:30">
+        <div style="background:#FFFCF6;border-radius:20px;padding:24px;text-align:center;width:78%;display:flex;flex-direction:column;gap:10px">
+          <div style="font-family:'Newsreader',serif;font-size:18px;color:#1E2C4F">Conversation paused</div>
+          <div style="font-size:13px;color:#7C7364;line-height:1.5">Take the time you need. Nothing advances until you're ready.</div>
+          <button onClick="{{resumeConvo}}" style="background:#C1592B;color:#fff;border:none;border-radius:999px;padding:12px;font-size:13.5px;font-weight:700;cursor:pointer">Resume</button>
+        </div>
+      </div>
+      </sc-if>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{isSettings}}">
+    <div data-screen-label="Faith and Community Settings" style="height:100%;overflow:auto;box-sizing:border-box;padding:60px 22px 28px;display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <button onClick="{{backToDiscovery}}" style="background:none;border:none;cursor:pointer;font-size:18px;color:#1E2C4F;padding:0">‹</button>
+        <div style="font-family:'Newsreader',serif;font-size:22px;color:#1E2C4F">Matching preferences</div>
+      </div>
+      <div style="background:#FFFCF6;border:1px solid rgba(30,44,79,0.1);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="font-size:14.5px;font-weight:700;color:#1E2C4F">Values-aligned matching</div>
+          <div onClick="{{toggleFaith}}" style="{{faithTrackStyle}}"><div style="{{faithKnobStyle}}"></div></div>
+        </div>
+        <div style="font-size:13px;color:#7C7364;line-height:1.55">Optionally match only with people who've opted into the same community-vetted, values-based filter. Off by default — most people never turn this on.</div>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{isReveal}}">
+    <div data-screen-label="Reveal" style="height:100%;position:relative;overflow:hidden;box-sizing:border-box;padding:60px 26px 28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center">
+      <sc-for list="{{confettiItems}}" as="cf" hint-placeholder-count="8">
+        <div style="{{cf.style}}"></div>
+      </sc-for>
+      <div style="font-family:'Newsreader',serif;font-size:28px;color:#D8A748;position:relative;z-index:2">You chose each other.</div>
+      <div style="font-size:13.5px;color:#7C7364;position:relative;z-index:2">You and {{matchName}} both agreed to share contact info.</div>
+      <div style="display:flex;align-items:center;gap:14px;margin:8px 0;position:relative;z-index:2">
+        <div style="{{myAvatarSmallStyle}}"></div>
+        <div style="width:24px;height:1.5px;background:#D8A748"></div>
+        <div style="{{theirAvatarSmallStyle}}"></div>
+      </div>
+      <div style="background:#FFFCF6;border:1px solid rgba(30,44,79,0.1);border-radius:16px;padding:16px;width:100%;box-sizing:border-box;text-align:left;position:relative;z-index:2">
+        <div style="font-size:15px;font-weight:700;color:#1E2C4F">{{matchName}}</div>
+        <div style="font-size:13px;color:#7C7364;margin-top:4px">Preferred contact: Instagram DM · @{{matchHandle}}</div>
+      </div>
+      <button onClick="{{backToConversation}}" style="background:#C1592B;color:#fff;border:none;border-radius:999px;padding:15px 26px;font-size:14.5px;font-weight:700;cursor:pointer;position:relative;z-index:2">Keep chatting</button>
+      <button onClick="{{resetJourney}}" style="background:none;border:none;color:#7C7364;font-size:13px;cursor:pointer;text-decoration:underline;position:relative;z-index:2">Explore more matches</button>
+    </div>
+    </sc-if>
+
+  </div>
+</x-import>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;requireMutualConsent&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Flow behavior&quot;},
+  &quot;consentDelayMs&quot;: {&quot;editor&quot;: &quot;range&quot;, &quot;default&quot;: 1600, &quot;min&quot;: 400, &quot;max&quot;: 4000, &quot;step&quot;: 100, &quot;tsType&quot;: &quot;number&quot;, &quot;section&quot;: &quot;Flow behavior&quot;},
+  &quot;startingScreen&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;onboarding&quot;, &quot;options&quot;: [&quot;onboarding&quot;, &quot;discovery&quot;, &quot;conversation&quot;, &quot;stageprogress&quot;, &quot;reveal&quot;], &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Flow behavior&quot;}
+}">
+const NAVY = '#1E2C4F';
+const GOLD = '#D8A748';
+const BURNT = '#C1592B';
+const CREAM_CARD = '#FFFCF6';
+const MUTED_BORDER = 'rgba(30,44,79,0.18)';
+
+class Component extends DCLogic {
+  state = {
+    screen: 'onboarding',
+    avatarColor: NAVY,
+    avatarShape: 'circle',
+    avatarPattern: 'none',
+    interests: ['Hiking', 'Live music'],
+    values: '',
+    lookingFor: '',
+    faithEnabled: false,
+    trustLevel: 1,
+    matchName: 'Jordan',
+    matchHandle: 'jordan.hikes',
+    chatMessages: null,
+    safetyModalOpen: false,
+    consentWaiting: false,
+    reportOpen: false,
+    pausedOpen: false,
+  };
+
+  colorOptions = [
+    { v: NAVY, n: 'Navy' },
+    { v: BURNT, n: 'Burnt Orange' },
+    { v: GOLD, n: 'Gold' },
+    { v: '#8B5E3C', n: 'Terracotta' },
+    { v: '#6B4A6B', n: 'Plum' },
+  ];
+  shapeOptions = ['circle', 'squircle', 'hexagon', 'diamond'];
+  patternOptions = ['none', 'dots', 'stripes', 'rays'];
+  interestCatalog = ['Hiking', 'Live music', 'Cooking', 'Faith & spirituality', 'Reading', 'Travel', 'Board games', 'Volunteering', 'Film', 'Art'];
+  stageDefs = [
+    { n: 1, label: 'Avatar & Interests', desc: 'Who you are, before what you look like.' },
+    { n: 2, label: 'Voice', desc: 'Hear each other, for the first time.' },
+    { n: 3, label: 'Unedited Photo', desc: 'One real, unfiltered photo.' },
+    { n: 4, label: 'Contact Info', desc: 'Take it beyond Safe Space.' },
+  ];
+  candidates = [
+    { name: 'Jordan', handle: 'jordan.hikes', color: BURNT, shape: 'hexagon', pattern: 'dots', compat: 87, tags: ['Hiking', 'Reading'] },
+    { name: 'Sam', handle: 'sam.frames', color: NAVY, shape: 'diamond', pattern: 'stripes', compat: 74, tags: ['Live music', 'Film'] },
+    { name: 'Priya', handle: 'priya.cooks', color: GOLD, shape: 'squircle', pattern: 'rays', compat: 81, tags: ['Cooking', 'Art'] },
+    { name: 'Alex', handle: 'alex.roams', color: '#6B4A6B', shape: 'circle', pattern: 'none', compat: 69, tags: ['Travel', 'Volunteering'] },
+  ];
+  chatSeed = [
+    { from: 'them', text: "Hi! I loved that you listed volunteering — what's that been like for you?" },
+    { from: 'me', text: "It's grounding, honestly. Keeps me humble. What pulled you to Safe Space?" },
+    { from: 'them', text: 'Wanting to actually know someone before the photo does the talking.' },
+  ];
+  starters = [
+    "What's a perfect Saturday look like for you?",
+    'What do you value that surprises people?',
+    "What are you hoping to find here?",
+    'What made you smile this week?',
+  ];
+
+  shapeClip(shape) {
+    if (shape === 'hexagon') return 'polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0% 50%)';
+    if (shape === 'diamond') return 'polygon(50% 0%,100% 50%,50% 100%,0% 50%)';
+    return 'none';
+  }
+  shapeRadius(shape) {
+    if (shape === 'circle') return '50%';
+    if (shape === 'squircle') return '32%';
+    return '0';
+  }
+  patternImage(pattern) {
+    if (pattern === 'dots') return 'repeating-radial-gradient(circle at 12px 12px, rgba(255,255,255,0.55) 0 3px, transparent 3px 16px)';
+    if (pattern === 'stripes') return 'repeating-linear-gradient(45deg, rgba(255,255,255,0.5) 0 6px, transparent 6px 16px)';
+    if (pattern === 'rays') return 'repeating-conic-gradient(rgba(255,255,255,0.45) 0deg 15deg, transparent 15deg 45deg)';
+    return 'none';
+  }
+  avatarStyle(color, shape, pattern, size) {
+    const clip = this.shapeClip(shape);
+    return {
+      width: size, height: size, flexShrink: 0,
+      backgroundColor: color,
+      backgroundImage: this.patternImage(pattern),
+      backgroundBlendMode: pattern === 'none' ? 'normal' : 'overlay',
+      clipPath: clip,
+      borderRadius: clip === 'none' ? this.shapeRadius(shape) : 0,
+      boxShadow: '0 8px 20px rgba(20,29,51,0.18)',
+    };
+  }
+
+  componentDidMount() {
+    if (this.props.startingScreen) this.setState({ screen: this.props.startingScreen });
+  }
+
+  setScreen(s) { this.setState({ screen: s }); }
+  toggleInterest(label) {
+    this.setState((s) => ({
+      interests: s.interests.includes(label) ? s.interests.filter((i) => i !== label) : [...s.interests, label],
+    }));
+  }
+  selectColor(v) { this.setState({ avatarColor: v }); }
+  selectShape(v) { this.setState({ avatarShape: v }); }
+  selectPattern(v) { this.setState({ avatarPattern: v }); }
+  toggleFaith() { this.setState((s) => ({ faithEnabled: !s.faithEnabled })); }
+  startMatch(cand) { this.setState({ screen: 'matched', matchName: cand.name, matchHandle: cand.handle }); }
+  goConversation() { this.setState({ screen: 'conversation' }); }
+  openProgress() { this.setState({ screen: 'stageprogress' }); }
+  openSettings() { this.setState({ screen: 'settings' }); }
+  addStarter(text) {
+    this.setState((s) => ({ chatMessages: [...(s.chatMessages || this.chatSeed), { from: 'me', text }] }));
+  }
+  requestAdvance() { this.setState({ safetyModalOpen: true }); }
+  confirmSafety() {
+    if (this.props.requireMutualConsent === false) { this.completeAdvance(); return; }
+    this.setState({ safetyModalOpen: false, consentWaiting: true });
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.completeAdvance(), this.props.consentDelayMs ?? 1600);
+  }
+  completeAdvance() {
+    this.setState((s) => s.trustLevel < 4
+      ? { trustLevel: s.trustLevel + 1, consentWaiting: false, safetyModalOpen: false }
+      : { screen: 'reveal', consentWaiting: false, safetyModalOpen: false });
+  }
+  reportConcern() { this.setState({ safetyModalOpen: false, reportOpen: true }); }
+  closeReport() { this.setState({ reportOpen: false }); }
+  pauseConvo() { this.setState({ safetyModalOpen: false, pausedOpen: true }); }
+  resumeConvo() { this.setState({ pausedOpen: false }); }
+  resetJourney() { this.setState({ screen: 'discovery', trustLevel: 1 }); }
+
+  renderVals() {
+    const s = this.state;
+    const findCand = this.candidates.find((c) => c.name === s.matchName) || this.candidates[0];
+
+    const colorItems = this.colorOptions.map((c) => ({
+      select: () => this.selectColor(c.v),
+      style: {
+        width: 34, height: 34, borderRadius: '50%', background: c.v, border: 'none', cursor: 'pointer', padding: 0,
+        boxShadow: s.avatarColor === c.v ? `0 0 0 3px #F6EFE2, 0 0 0 5px ${NAVY}` : 'none',
+      },
+    }));
+    const shapeItems = this.shapeOptions.map((v) => ({
+      select: () => this.selectShape(v),
+      buttonStyle: {
+        width: 44, height: 44, borderRadius: 12, background: s.avatarShape === v ? 'rgba(30,44,79,0.1)' : CREAM_CARD,
+        border: `1px solid ${s.avatarShape === v ? NAVY : MUTED_BORDER}`, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer',
+      },
+      style: this.avatarStyle(NAVY, v, 'none', 22),
+    }));
+    const patternItems = this.patternOptions.map((v) => ({
+      select: () => this.selectPattern(v),
+      buttonStyle: {
+        width: 44, height: 44, borderRadius: 12, background: s.avatarPattern === v ? 'rgba(30,44,79,0.1)' : CREAM_CARD,
+        border: `1px solid ${s.avatarPattern === v ? NAVY : MUTED_BORDER}`, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer',
+      },
+      style: this.avatarStyle(s.avatarColor, s.avatarShape, v, 22),
+    }));
+    const interestItems = this.interestCatalog.map((label) => {
+      const on = s.interests.includes(label);
+      return {
+        label, toggle: () => this.toggleInterest(label),
+        style: {
+          border: on ? 'none' : `1px solid ${MUTED_BORDER}`, background: on ? BURNT : CREAM_CARD, color: on ? '#fff' : NAVY,
+          borderRadius: 999, padding: '8px 13px', fontSize: 12.5, fontWeight: 600, cursor: 'pointer',
+        },
+      };
+    });
+    const candidateItems = this.candidates.map((c) => ({
+      name: c.name, compat: c.compat, tags: c.tags,
+      avatarStyle: this.avatarStyle(c.color, c.shape, c.pattern, 56),
+      connect: () => this.startMatch(c),
+    }));
+
+    const chatMessages = s.chatMessages || this.chatSeed;
+    const chatItems = chatMessages.map((m) => ({
+      text: m.text,
+      wrapStyle: { display: 'flex', justifyContent: m.from === 'me' ? 'flex-end' : 'flex-start' },
+      bubbleStyle: {
+        maxWidth: '78%', padding: '10px 14px', borderRadius: 16, fontSize: 13.5, lineHeight: 1.4,
+        background: m.from === 'me' ? NAVY : CREAM_CARD, color: m.from === 'me' ? '#fff' : NAVY,
+        border: m.from === 'me' ? 'none' : `1px solid ${MUTED_BORDER}`,
+      },
+    }));
+    const starterItems = this.starters.map((text) => ({ text, use: () => this.addStarter(text) }));
+
+    const nextStageLabel = s.trustLevel < 4 ? `Stage ${s.trustLevel + 1}: ${this.stageDefs[s.trustLevel].label}` : 'the final reveal';
+    const stageItems = this.stageDefs.map((d) => {
+      const status = d.n < s.trustLevel ? 'done' : d.n === s.trustLevel ? 'current' : 'upcoming';
+      return {
+        n: d.n, label: d.label, desc: d.desc, showLine: d.n < 4,
+        labelStyle: { fontSize: 14, fontWeight: 700, color: status === 'upcoming' ? '#9C9284' : NAVY },
+        dotStyle: {
+          width: 30, height: 30, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center',
+          fontSize: 13, fontWeight: 700, color: status === 'done' ? NAVY : status === 'current' ? '#fff' : '#9C9284',
+          background: status === 'done' ? GOLD : status === 'current' ? BURNT : 'transparent',
+          border: status === 'upcoming' ? '1.5px solid rgba(30,44,79,0.25)' : 'none',
+          animation: status === 'current' ? 'sfPulse 1.8s ease-in-out infinite' : 'none',
+        },
+        dotContent: status === 'done' ? '✓' : String(d.n),
+        lineStyle: { width: 2, flex: 1, minHeight: 26, background: d.n < s.trustLevel ? GOLD : 'rgba(30,44,79,0.15)', marginTop: 2 },
+      };
+    });
+
+    const confettiItems = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ({
+      style: {
+        position: 'absolute', width: 7, height: 7, borderRadius: i % 2 ? '50%' : 2,
+        background: [GOLD, BURNT, NAVY][i % 3], top: `${10 + (i * 9) % 70}%`, left: `${8 + (i * 23) % 84}%`,
+        animation: `sfFadeUp .6s ease-out ${i * 0.08}s both`,
+      },
+    }));
+
+    return {
+      isOnboarding: s.screen === 'onboarding', isDiscovery: s.screen === 'discovery', isMatched: s.screen === 'matched',
+      isConversation: s.screen === 'conversation', isStageProgress: s.screen === 'stageprogress', isSettings: s.screen === 'settings',
+      isReveal: s.screen === 'reveal',
+      avatarPreviewStyle: this.avatarStyle(s.avatarColor, s.avatarShape, s.avatarPattern, 140),
+      myAvatarSmallStyle: this.avatarStyle(s.avatarColor, s.avatarShape, s.avatarPattern, 64),
+      theirAvatarSmallStyle: this.avatarStyle(findCand.color, findCand.shape, findCand.pattern, 64),
+      theirAvatarTinyStyle: this.avatarStyle(findCand.color, findCand.shape, findCand.pattern, 30),
+      colorItems, shapeItems, patternItems, interestItems, candidateItems, chatItems, starterItems, stageItems, confettiItems,
+      values: s.values, onValuesChange: (e) => this.setState({ values: e.target.value }),
+      lookingFor: s.lookingFor, onLookingForChange: (e) => this.setState({ lookingFor: e.target.value }),
+      matchName: s.matchName, matchHandle: s.matchHandle,
+      goDiscovery: () => this.setScreen('discovery'),
+      backToDiscovery: () => this.setScreen('discovery'),
+      backToConversation: () => this.setScreen('conversation'),
+      goConversation: () => this.goConversation(),
+      openProgress: () => this.openProgress(),
+      openSettings: () => this.openSettings(),
+      trustBadgeText: `Trust Lvl ${s.trustLevel} · ${this.stageDefs[s.trustLevel - 1].label}`,
+      showAdvanceButton: !(s.safetyModalOpen || s.consentWaiting || s.reportOpen || s.pausedOpen),
+      advanceLabel: s.trustLevel < 4 ? `Request Stage ${s.trustLevel + 1}: ${this.stageDefs[s.trustLevel].label}` : 'Request to Reveal & Connect',
+      nextStageLabel,
+      requestAdvance: () => this.requestAdvance(),
+      confirmSafety: () => this.confirmSafety(),
+      reportConcern: () => this.reportConcern(),
+      closeReport: () => this.closeReport(),
+      pauseConvo: () => this.pauseConvo(),
+      resumeConvo: () => this.resumeConvo(),
+      safetyModalOpen: s.safetyModalOpen, consentWaiting: s.consentWaiting, reportOpen: s.reportOpen, pausedOpen: s.pausedOpen,
+      faithTrackStyle: { width: 46, height: 26, borderRadius: 13, background: s.faithEnabled ? BURNT : 'rgba(30,44,79,0.15)', position: 'relative', cursor: 'pointer', transition: 'background .2s' },
+      faithKnobStyle: { width: 22, height: 22, borderRadius: '50%', background: '#fff', position: 'absolute', top: 2, left: s.faithEnabled ? 22 : 2, transition: 'left .2s', boxShadow: '0 1px 3px rgba(0,0,0,0.3)' },
+      toggleFaith: () => this.toggleFaith(),
+      backToConversationBtn: () => this.setScreen('conversation'),
+      resetJourney: () => this.resetJourney(),
+    };
+  }
+}
+</script>
+</body>
+</html>
